@@ -55,18 +55,12 @@ public class NationalDashboardService {
         this.repository = repository;
     }
 
-    /**
-     * Runs every day using the configured cron expression. The job stays disabled
-     * until
-     * the FSM aggregation query and deployment credentials have been configured.
-     */
     @Scheduled(cron = "0 */2 * * * *")
     public void scheduleDataPush() {
         try {
            NdbResponse ndbResponse= pushDataToNationalDashboards(config.getIngestApi());
            repository.savedInsertData(ndbResponse);
            log.info("Data Scheduler executed successfully for National Dashboard");
-            // pushDataToNationalDashboard(LocalDate.now());
         } catch (Exception exception) {
             log.error("FSM National Dashboard data push failed", exception);
         }
@@ -74,30 +68,6 @@ public class NationalDashboardService {
 
     public void pushDataToNationalDashboard(LocalDate reportDate) {
         AuthTokenResponse tokenResponse = getAuthToken();
-
-        // List<Map<String, Object>> data = getIngestData(reportDate);
-        // if (data.isEmpty()) {
-        // log.info("No FSM National Dashboard data available for {}", reportDate);
-        // return;
-        // }
-
-        // RequestInfo requestInfo = new RequestInfo();
-        // requestInfo.setApiId("fsm-services");
-        // requestInfo.setAuthToken(tokenResponse.getAccessToken());
-        // requestInfo.setUserInfo(tokenResponse.getUserRequest());
-
-        // Map<String, Object> request = new LinkedHashMap<>();
-        // request.put("RequestInfo", requestInfo);
-        // request.put("Data", data);
-
-        // HttpHeaders headers = new HttpHeaders();
-        // headers.setContentType(MediaType.APPLICATION_JSON);
-        // ResponseEntity<String> response =
-        // restTemplate.exchange(config.getIngestApi(), HttpMethod.POST,
-        // new HttpEntity<>(request, headers), String.class);
-        // log.info("FSM National Dashboard data push completed for {} with status {}",
-        // reportDate,
-        // response.getStatusCodeValue());
     }
 
     public NdbResponse pushDataToNationalDashboards(String apiUrl) {
@@ -119,15 +89,6 @@ public class NationalDashboardService {
                 RequestInfo requestInfo = new RequestInfo();
 
                 User userRequest = new User();
-                // userRequest.setId(userRequest.getId());
-                // userRequest.setUserName(userRequest.getUserName());
-                // userRequest.setName(userRequest.getName());
-                // userRequest.setType(userRequest.getType());
-                // userRequest.setMobileNumber(userRequest.getMobileNumber());
-                // userRequest.setEmailId(userRequest.getEmailId());
-                // userRequest.setTenantId(userRequest.getTenantId());
-                // userRequest.setRoles(userRequest.getRoles() != null ? userRequest.getRoles()
-                // : Collections.emptyList());
 
                 requestInfo.setApiId("fsm-services");
                 requestInfo.setVer("1.0");
@@ -182,14 +143,6 @@ public class NationalDashboardService {
 
     }
 
-    /**
-     * Replace this empty result with the FSM aggregation query. Each map must
-     * represent
-     * one element of the NIUA Data array and include date, module, ward, ulb,
-     * region,
-     * state, and metrics.
-     */
-
     public IngestRequest getIngestData(String formattedDate1) {
 
         List<Data> dataList = new ArrayList<>();
@@ -214,7 +167,6 @@ public class NationalDashboardService {
 
             Data data = new Data();
 
-            // ULB details
             String ulbName = (String) nationalDataFetch.get("tenantid");
 
             String ulb = ulbName.trim().toLowerCase()
@@ -232,7 +184,6 @@ public class NationalDashboardService {
             data.setRegion("Raipur");
             data.setState("Chhattisgarh");
 
-            // Metrics
             HashMap<String, Object> metrics = new HashMap<>();
 
             metrics.put("todaysApplications",
@@ -270,7 +221,6 @@ public class NationalDashboardService {
 
             ObjectMapper objectMapper = new ObjectMapper();
 
-            // Parse todaysCollection JSON
             List<Map<String, Object>> collectionList = new ArrayList<>();
 
             Object collectionObject = nationalDataFetch.get("todaysCollection");
@@ -290,8 +240,6 @@ public class NationalDashboardService {
                         collectionList = (List<Map<String, Object>>) collectionObject;
 
                     } else {
-
-                        // PostgreSQL PGobject JSON
                         collectionList = objectMapper.readValue(
                                 collectionObject.toString(),
                                 new TypeReference<List<Map<String, Object>>>() {
