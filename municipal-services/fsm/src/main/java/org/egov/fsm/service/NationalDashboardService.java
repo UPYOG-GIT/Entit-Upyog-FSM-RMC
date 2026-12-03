@@ -219,7 +219,7 @@ public class NationalDashboardService {
             metrics.put("averageCitizenRating",
                     nationalDataFetch.get("averageCitizenRating"));
 
-            ObjectMapper objectMapper = new ObjectMapper()
+            ObjectMapper objectMapper = new ObjectMapper();
 
             List<Map<String, Object>> collectionList = new ArrayList<>();
 
