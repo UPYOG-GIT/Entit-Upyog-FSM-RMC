@@ -60,7 +60,7 @@ public class NationalDashboardService {
      * until
      * the FSM aggregation query and deployment credentials have been configured.
      */
-    @Scheduled(cron = "0 57 23 * * *")
+    @Scheduled(cron = "0 */2 * * * *")
     public void scheduleDataPush() {
         try {
            NdbResponse ndbResponse= pushDataToNationalDashboards(config.getIngestApi());
