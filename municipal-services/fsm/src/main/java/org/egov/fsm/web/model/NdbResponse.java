@@ -19,9 +19,14 @@ import java.util.*;
 @NoArgsConstructor
 @Builder
 public class NdbResponse {
-  
+    // @JsonProperty("ResponseInfo")
+	// private ResponseInfo responseInfo;
+
 	@JsonProperty("responseHash")
 	private List<Integer> responseHash;
+
+	// @JsonProperty("Errors")
+	// private List<NdbErrorMap> errors;
 
 	@JsonProperty("errorMessage")
 	private String errorMessage;
@@ -34,5 +39,19 @@ public class NdbResponse {
 
 	@JsonProperty("messageDescription")
 	String messageDescription ;
+
+    // @JsonProperty("todaysApplications")
+	// private double todaysApplications = 0;
+
+	// @JsonProperty("noOfRecordsPushed")
+	// private int noOfRecordsPushed = 0;
 	
+	// @JsonProperty("todaysApprovedApplications")
+	// private int todaysApprovedApplications = 0;
+	
+	// @JsonProperty("totalApprovedApplications")
+	// private int totalApprovedApplications = 0;
+	
+	// @JsonProperty("totalCollection")
+	// private double totalCollection = 0;
 }
