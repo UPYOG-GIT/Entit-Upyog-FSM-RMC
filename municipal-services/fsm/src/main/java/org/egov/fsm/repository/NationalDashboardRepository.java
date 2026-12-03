@@ -23,6 +23,7 @@ public class NationalDashboardRepository {
         this.jdbcTemplate = jdbcTemplate;
     }
 
+    // formattedDate = yyyy-MM-dd, same as BPA
     public Map<String, Object> getIngestData(String formattedDate) {
         log.info("dateeee------", formattedDate);
 
