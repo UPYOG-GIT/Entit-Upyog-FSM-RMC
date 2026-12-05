@@ -3,7 +3,7 @@ package org.egov.fsm.repository;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 import javax.validation.Valid;
 
@@ -22,6 +22,7 @@ import org.egov.fsm.web.model.FSMAuditSearchCriteria;
 import org.egov.fsm.web.model.FSMRequest;
 import org.egov.fsm.web.model.FSMResponse;
 import org.egov.fsm.web.model.FSMSearchCriteria;
+import org.egov.fsm.web.model.NdbResponse;
 import org.egov.fsm.web.model.vehicle.trip.VehicleTrip;
 import org.egov.fsm.web.model.vehicle.trip.VehicleTripDetail;
 import org.egov.fsm.web.model.vehicle.trip.VehicleTripRequest;
@@ -220,5 +221,25 @@ public class FSMRepository {
 		}
 		return FSMResponse.builder().fsm(fsms).totalCount(fsmRowMapper.getFullCount()).build();
 	}
+
+
+	public Map<String, Object> getIngestData(String formattedDate) {
+        log.info("dateeee------", formattedDate);
+		String fsmQuery= fsmQueryBuilder.getFsmQuery(formattedDate);
+        List<Map<String, Object>> result1 = jdbcTemplate.queryForList(fsmQuery);
+        log.info("fetched result from query" + result1 );
+        Map<String, Object> resultMap = new HashMap<>();
+        resultMap.put("result1", result1);
+        return resultMap;
+    }
+
+	public void savedInsertData(NdbResponse ndbResponse){
+		String insertQuery =  "INSERT INTO eg_ndb_push_status(response_hash, environment, message_description, totalCollection, data_pushed_date) values ('"
+			+ ndbResponse.getResponseHash() + "','" + ndbResponse.getEnvironment() + "','"
+			+ ndbResponse.getMessageDescription() + "','" + ndbResponse.getDate() + "')";	
+		log.info("Dashboard insertQuery: " + insertQuery);
+		int insertResult = jdbcTemplate.update(insertQuery);
+		log.info("eg_ndb_push_status Result : " + insertResult + " Data inserted");
+    }
 
 }
