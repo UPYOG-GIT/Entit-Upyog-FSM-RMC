@@ -206,13 +206,12 @@ public class FSMRepository {
 	}
 
 	
-	// public FSMResponse getCompletedApplicationData(FSMSearchCriteria criteria, RequestInfo requestInfo) {
-	// 	List<Object> preparedStmtList = new ArrayList<>();
-	// 	String query = fsmQueryBuilder.getCompletedApplicationsSearchQuery(criteria,requestInfo, preparedStmtList);
-	// 	log.info("Query: " + query);
-	// 	List<FSM> fsms = jdbcTemplate.query(query, preparedStmtList.toArray(), fsmRowMapper);
-	// 	return FSMResponse.builder().fsm(fsms).totalCount(fsmRowMapper.getFullCount()).build();
-	// }
+	public FSMResponse getCompletedApplicationData(FSMSearchCriteria criteria, RequestInfo requestInfo) {
+		List<Object> preparedStmtList = new ArrayList<>();
+		String query = fsmQueryBuilder.getCompletedApplicationsSearchQuery(criteria,requestInfo, preparedStmtList);
+		List<FSM> fsms = jdbcTemplate.query(query, preparedStmtList.toArray(), fsmRowMapper);
+		return FSMResponse.builder().fsm(fsms).totalCount(fsmRowMapper.getFullCount()).build();
+	}
 
 
 	public Map<String, Object> getIngestData(String formattedDate) {
