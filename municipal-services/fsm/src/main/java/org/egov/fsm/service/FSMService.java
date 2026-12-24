@@ -938,4 +938,23 @@ public class FSMService {
 		return fsmRepository.getDataCountsForDashboard();
 	}
 
+	public FSMResponse fsmSearchCompletedApplications(FSMSearchCriteria criteria, RequestInfo requestInfo) {
+
+		List<FSM> fsmList = new LinkedList<>();
+		FSMResponse fsmResponse = null;
+
+		fsmResponse = repository.getCompletedApplicationData(criteria, requestInfo);
+		fsmList = fsmResponse.getFsm();
+		for (FSM fsm : fsmList) {
+			fsm.setCitizen(
+					userService.getUserSearch(fsm.getAccountId(), fsm.getTenantId(), requestInfo).getUser().get(0));
+			if (fsm.getDriverId() != null) {
+				fsm.setDriver(driverService.driverSearch(fsm.getTenantId(), fsm.getDriverId(), requestInfo).getDriver()
+						.get(0));
+			}
+		}
+
+		return fsmResponse;
+	}
+
 }

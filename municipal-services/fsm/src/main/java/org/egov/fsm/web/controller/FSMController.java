@@ -157,4 +157,16 @@ public class FSMController {
 
 	}
 
+	@PostMapping(value = "/_searchcompletedapplications")
+	public ResponseEntity<FSMResponse> searchCompletedApplications(@Valid @RequestBody RequestInfoWrapper requestInfoWrapper,
+			@Valid @ModelAttribute FSMSearchCriteria criteria) {
+
+		FSMResponse response = fsmService.fsmSearchCompletedApplications(criteria, requestInfoWrapper.getRequestInfo());
+
+		response.setResponseInfo(
+				responseInfoFactory.createResponseInfoFromRequestInfo(requestInfoWrapper.getRequestInfo(), true));
+
+		return new ResponseEntity<>(response, HttpStatus.OK);
+	}
+
 }
