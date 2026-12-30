@@ -62,6 +62,8 @@ export const SelectPaymentType = (props) => {
   const billDetails = paymentdetails?.Bill ? paymentdetails?.Bill[0] : {};
 
   const onSubmit = async (d) => {
+    let trimName = name || userInfo?.info?.name;
+        trimName = trimName.trimEnd();
     const filterData = {
       Transaction: {
         tenantId: tenantId,
@@ -78,7 +80,7 @@ export const SelectPaymentType = (props) => {
           },
         ],
         user: {
-          name: name || userInfo?.info?.name,
+          name: trimName,
           mobileNumber: mobileNumber || userInfo?.info?.mobileNumber,
           tenantId: tenantId,
         }, 
